@@ -1,0 +1,126 @@
+{
+  "name": "nervedeck-vscode-companion",
+  "displayName": "NerveDeck VS Code Companion",
+  "description": "Lets the NerveDeck dial and deck control VS Code: run tasks, start debugging, switch editors and terminals, and run any command.",
+  "version": "1.2.1",
+  "publisher": "nervedeck",
+  "author": "Harshal Kudale",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#12161A",
+    "theme": "dark"
+  },
+  "homepage": "https://nervedeck.harshalkudale.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NerveDeck/nervedeck-vscode-companion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NerveDeck/nervedeck-vscode-companion/issues"
+  },
+  "keywords": [
+    "nervedeck",
+    "stream deck",
+    "macro pad",
+    "dial",
+    "shortcuts"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nervedeck.startServer",
+        "title": "Link This Window to NerveDeck",
+        "category": "NerveDeck"
+      },
+      {
+        "command": "nervedeck.stopServer",
+        "title": "Unlink This Window from NerveDeck",
+        "category": "NerveDeck"
+      },
+      {
+        "command": "nervedeck.showStatus",
+        "title": "Show Connection Status",
+        "category": "NerveDeck"
+      },
+      {
+        "command": "nervedeck.browseCommands",
+        "title": "Copy a Command ID",
+        "category": "NerveDeck"
+      }
+    ],
+    "configuration": {
+      "title": "NerveDeck VS Code Companion",
+      "properties": {
+        "nervedeck.port": {
+          "type": "integer",
+          "default": 32145,
+          "minimum": 1,
+          "maximum": 65535,
+          "scope": "application",
+          "order": 0,
+          "markdownDescription": "Port of the action server for **older NerveDeck versions** (on `127.0.0.1` only; see *Legacy Server*). Current NerveDeck links through its companion hub and needs no port."
+        },
+        "nervedeck.password": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "order": 1,
+          "markdownDescription": "Optional password for the action server for **older NerveDeck versions**. Current NerveDeck links through its companion hub, which needs no password."
+        },
+        "nervedeck.autostart": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "order": 2,
+          "description": "Link to NerveDeck when VS Code starts."
+        },
+        "nervedeck.legacyServer": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "order": 3,
+          "markdownDescription": "Also run the local HTTP action server for NerveDeck versions without the companion hub. Turn it off once NerveDeck is up to date."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/unit/*.test.js",
+    "test:e2e": "node test/e2e/run.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "ovsx": "1.4.0"
+  },
+  "dependencies": {
+    "@nervedeck/companion": "0.2.0",
+    "ws": "8.22.1"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.9"
+    }
+  }
+}
