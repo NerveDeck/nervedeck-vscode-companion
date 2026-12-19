@@ -1,6 +1,6 @@
 # NerveDeck VS Code Companion
 
-Lets the [NerveDeck](https://nervedeck.harshalkudale.com) dial and deck control Visual Studio Code. It
+Lets the [NerveDeck](https://github.com/NerveDeck/nervedeck) dial and deck control Visual Studio Code. It
 works in VS Code and in editors built on it that install from Open VSX (VSCodium, Cursor, Windsurf).
 
 NerveDeck's **VS Code** plugin talks to this extension instead of sending keyboard shortcuts, so its
@@ -55,7 +55,7 @@ NerveDeck, so nothing needs forwarding.
 The extension sends nothing anywhere and collects no data. It talks only to NerveDeck on your own
 computer: the hub link goes to `127.0.0.1` with a token only your user can read, and its server
 listens only on `127.0.0.1`, so other computers can't reach it. It also refuses requests from web pages, so a website you visit
-can't drive your editor. See the [NerveDeck privacy policy](https://nervedeck.harshalkudale.com/legal/privacy).
+can't drive your editor. See the [NerveDeck privacy policy](https://github.com/NerveDeck/nervedeck/blob/master/app/src/legal/privacy.md).
 
 ## Commands
 
@@ -69,3 +69,9 @@ The hub link uses NerveDeck's companion protocol
 via [`@nervedeck/companion`](https://www.npmjs.com/package/@nervedeck/companion)); the HTTP interface
 for older NerveDeck versions is in
 [PROTOCOL.md](https://github.com/NerveDeck/nervedeck-companion/blob/master/PROTOCOL.md).
+
+## License
+
+GNU AGPL 3.0 or later, see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) (versions released before were MIT).
+Contributions go under the [CLA](https://github.com/NerveDeck/.github/blob/master/CLA.md). "NerveDeck" is a
+trademark, see [TRADEMARKS](https://github.com/NerveDeck/.github/blob/master/TRADEMARKS.md).

@@ -4,14 +4,14 @@
   "description": "Lets the NerveDeck dial and deck control VS Code: run tasks, start debugging, switch editors and terminals, and run any command.",
   "version": "1.2.1",
   "publisher": "nervedeck",
-  "author": "Harshal Kudale",
-  "license": "MIT",
+  "author": "NerveDeck contributors",
+  "license": "AGPL-3.0-or-later",
   "icon": "media/icon.png",
   "galleryBanner": {
     "color": "#12161A",
     "theme": "dark"
   },
-  "homepage": "https://nervedeck.harshalkudale.com",
+  "homepage": "https://github.com/NerveDeck/nervedeck",
   "repository": {
     "type": "git",
     "url": "https://github.com/NerveDeck/nervedeck-vscode-companion.git"

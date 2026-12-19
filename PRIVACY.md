@@ -15,5 +15,5 @@ The password, if you set one, is stored in plain text in VS Code's settings and 
 plugin settings on the same computer. It stops other programs on your computer from using the
 companion; it isn't meant to protect anything beyond that.
 
-For NerveDeck itself see the [NerveDeck privacy policy](https://nervedeck.harshalkudale.com/legal/privacy).
-Questions: support@harshalkudale.com.
+For NerveDeck itself see the [NerveDeck privacy policy](https://github.com/NerveDeck/nervedeck/blob/master/app/src/legal/privacy.md).
+Questions: open an issue at https://github.com/NerveDeck/nervedeck-vscode-companion/issues.
