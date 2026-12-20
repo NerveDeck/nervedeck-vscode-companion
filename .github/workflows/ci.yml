@@ -11,6 +11,15 @@ on:
   workflow_call:
 
 # Steps that drive the `vscode` plugin run once nervedeck-plugins has it.
+permissions:
+  contents: read
+
+# A newer push to a pull request cancels its older run. Inside a release (workflow_call from a push
+# to master) the group is unique to that run, so nothing on master is ever cancelled.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     name: Test (${{ matrix.os }})
@@ -38,6 +47,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: nervedeck-plugins
+          save-if: ${{ github.ref == 'refs/heads/master' }}
       - name: Build the NerveDeck vscode plugin
         if: hashFiles('nervedeck-plugins/vscode/Cargo.toml') != ''
         working-directory: nervedeck-plugins
