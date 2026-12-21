@@ -32,14 +32,14 @@ jobs:
         os: ${{ fromJSON((github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.workflow == 'CI')) && '["ubuntu-latest", "windows-latest", "macos-latest"]' || '["ubuntu-latest", "windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The NerveDeck `vscode` plugin, built from source, so the tests drive the real thing.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: NerveDeck/nervedeck-plugins
           ref: ${{ inputs.plugins_ref || 'master' }}
           path: nervedeck-plugins
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: NerveDeck/nervedeck-sdk
           path: nervedeck-sdk
@@ -52,7 +52,7 @@ jobs:
         if: hashFiles('nervedeck-plugins/vscode/Cargo.toml') != ''
         working-directory: nervedeck-plugins
         run: cargo build --release -p vscode
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -77,14 +77,14 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npx vsce package -o nervedeck-vscode-companion.vsix
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nervedeck-vscode-companion
           path: nervedeck-vscode-companion.vsix
